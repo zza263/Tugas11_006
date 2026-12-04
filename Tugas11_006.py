@@ -8,7 +8,6 @@ kata_negatif = {"lambat", "jelek", "error", "rusak", "membosankan"}
 # List sebagai tempat menyimpan ulasan yang sudah dibersihkan.
 daftar_ulasan = []
 
-
 def bersihkan_ulasan(teks):
     """Membersihkan ulasan sesuai instruksi: strip, lower, dan replace."""
     teks = teks.strip()
@@ -18,7 +17,6 @@ def bersihkan_ulasan(teks):
     teks = teks.replace(".", "")
     teks = teks.replace(",", "")
     return teks
-
 
 def input_ulasan():
     """Meminta ulasan, membersihkan, memvalidasi, lalu menyimpannya."""
@@ -33,7 +31,6 @@ def input_ulasan():
     daftar_ulasan.append(ulasan_bersih)
     print("Ulasan berhasil dibersihkan dan disimpan.")
     print(f"Hasil cleaning: {ulasan_bersih}")
-
 
 def analisis_sentimen():
     """Menghitung kata positif dan negatif pada setiap ulasan tersimpan."""
@@ -53,7 +50,7 @@ def analisis_sentimen():
                 skor_positif += 1
             if kata in kata_negatif:
                 skor_negatif += 1
-
+                
         print(f"\nUlasan {nomor}: {ulasan}")
         print(f"Skor positif: {skor_positif}")
         print(f"Skor negatif: {skor_negatif}")
@@ -96,7 +93,6 @@ def kata_paling_sering():
     for nomor, (kata, jumlah) in enumerate(hasil_urut[:3], start=1):
         print("{:<5} {:<20} {:>10}".format(nomor, kata, jumlah))
 
-
 def cek_keunikan_kata():
     """Menampilkan jumlah seluruh kata dan jumlah kata unik menggunakan set."""
     print("\n=== CEK KEUNIKAN KATA ===")
@@ -113,7 +109,6 @@ def cek_keunikan_kata():
     print(f"Total jumlah kata unik : {len(kata_unik)}")
     print("Daftar kata unik       : " + ", ".join(sorted(kata_unik)))
 
-
 def tampilkan_menu():
     """Menampilkan menu utama program."""
     print("\n============================================")
@@ -125,7 +120,6 @@ def tampilkan_menu():
     print("4. Cek Keunikan Kata")
     print("5. Keluar")
     print("============================================")
-
 
 def main():
     """Menjalankan menu berulang sampai pengguna memilih keluar."""
@@ -151,7 +145,6 @@ def main():
             break
         else:
             print("Pilihan tidak tersedia. Silakan pilih angka 1 sampai 5.")
-
 
 if __name__ == "__main__":
     main()
